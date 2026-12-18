@@ -1,3 +1,12 @@
+@font-face {
+  font-family: 'MaPolicePerso';
+  src: url('./TokyoMatcha.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+
 :root {
   --font-scale: 1;
   --theme: #82ab96;
@@ -43,9 +52,10 @@ body {
 }
 
 h1, h2, .bento-hero-title {
-  font-family: 'Fraunces', 'Lora', Georgia, serif;
+  font-family: 'MaPolicePerso', Georgia, serif;
   letter-spacing: -0.01em;
 }
+
 
 /* En-tête & Palette */
 .top-bar {
