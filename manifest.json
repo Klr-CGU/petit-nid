@@ -1,0 +1,17 @@
+{
+  "name": "Petit Nid",
+  "short_name": "Petit Nid",
+  "description": "Organisation douce de la maison et suivi de l'entretien",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fdfbf7",
+  "theme_color": "#82ab96",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

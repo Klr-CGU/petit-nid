@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petit Nid</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <meta name="theme-color" id="meta-theme-color" content="#82ab96" />
+</head>
+<body>
+
+  <!-- EN-TÊTE -->
+  <header class="top-bar">
+    <h1 id="titre-app" onclick="ouvrirModalTitre()" title="Personnaliser le nom">🏡 Petit Nid ✏️</h1>
+    <div class="top-actions">
+      <button type="button" class="btn-pill" id="btn-dark" onclick="toggleDark()">🌙</button>
+      <button type="button" class="btn-pill" id="btn-access" onclick="toggleAccess()" title="Lisibilité +">👁️</button>
+      <div style="position:relative;">
+        <button type="button" class="btn-pill" onclick="toggleMenuProfil()">👤 Profil</button>
+        <div class="dropdown-menu" id="menu-profil">
+          <button type="button" onclick="ouvrirModalTitre()">✏️ Personnaliser le nom</button>
+          <button type="button" onclick="exporterJSON()">⬇️ Sauvegarder (.json)</button>
+          <button type="button" onclick="document.getElementById('import-file').click()">⬆️ Restaurer (.json)</button>
+          <button type="button" onclick="reinitialiserCoches()">🔄 Tout décocher (nouveau cycle)</button>
+          <button type="button" onclick="ouvrirAPropos()">ℹ️ À propos & Confidentialité</button>
+        </div>
+        <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importerJSON(event)" />
+      </div>
+    </div>
+  </header>
+
+  <!-- PALETTE 10 THÈMES PASTEL -->
+  <div class="palette" id="palette-themes"></div>
+
+  <!-- NAVIGATION 4 ONGLETS -->
+  <nav class="nav-tabs">
+    <button type="button" class="nav-tab actif" data-tab="bento" onclick="changerOnglet('bento')">🏡 Vue Bento</button>
+    <button type="button" class="nav-tab" data-tab="taches" onclick="changerOnglet('taches')">✅ Tâches</button>
+    <button type="button" class="nav-tab" data-tab="entretien" onclick="changerOnglet('entretien')">🧺 Entretien</button>
+    <button type="button" class="nav-tab" data-tab="courses" onclick="changerOnglet('courses')">🧴 Produits</button>
+  </nav>
+
+  <!-- =========================================================
+       ONGLET 1 : VUE BENTO (TABLEAU DE BORD & 10 PIÈCES)
+       ========================================================= -->
+  <section id="pane-bento">
+    <div class="bento-grid">
+      <!-- Grande tuile Héros -->
+      <div class="bento-tile bento-hero bento-full">
+        <div class="bento-hero-top">
+          <h2 class="bento-hero-title">État du nid</h2>
+          <span id="bento-pct" style="font-weight:800; font-size:1.1rem;">0 %</span>
+        </div>
+        <div class="bento-hero-sub" id="bento-sub">0 sur 0 tâches réalisées</div>
+        <div class="progress-track-light">
+          <div class="progress-fill-light" id="bento-bar" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <!-- Tuile Chrono 15 min -->
+      <div class="bento-tile bento-pastel">
+        <div>
+          <div class="tile-kicker">⚡ Coup de boost</div>
+          <div class="tile-big-num" id="chrono-affichage">15:00</div>
+        </div>
+        <button type="button" class="btn-primary" id="btn-chrono" onclick="toggleChrono()" style="margin-top:8px; width:100%; padding:6px;">▶️ 15 min</button>
+      </div>
+
+      <!-- Tuile Roulette Tâche Rapide -->
+      <div class="bento-tile">
+        <div>
+          <div class="tile-kicker">🎲 Petite tâche</div>
+          <div id="roulette-texte" style="font-size:0.84rem; font-weight:600; margin-top:2px;">Besoin d'une idée rapide ?</div>
+        </div>
+        <button type="button" class="btn-pill" onclick="piocherTacheRapide()" style="margin-top:8px; width:100%;">Piocher</button>
+      </div>
+    </div>
+
+    <h2 style="font-size:1.05rem; margin:0 0 8px 2px;">Les 10 pièces de la maison</h2>
+    <div class="rooms-bento" id="grille-pieces"></div>
+  </section>
+
+  <!-- =========================================================
+       ONGLET 2 : LISTE DES TÂCHES (PAR PIÈCE & RYTHME)
+       ========================================================= -->
+  <section id="pane-taches" style="display:none;">
+    <div class="chips-row" id="filtre-pieces"></div>
+    <div class="chips-row" id="filtre-rythmes">
+      <button type="button" class="chip actif" data-r="tous" onclick="filtrerRythme('tous')">Tous rythmes</button>
+      <button type="button" class="chip" data-r="quotidien" onclick="filtrerRythme('quotidien')">☀️ Quotidien</button>
+      <button type="button" class="chip" data-r="hebdo" onclick="filtrerRythme('hebdo')">📅 Hebdo</button>
+      <button type="button" class="chip" data-r="mensuel" onclick="filtrerRythme('mensuel')">🗓️ Mensuel</button>
+      <button type="button" class="chip" data-r="saison" onclick="filtrerRythme('saison')">🍂 Saisonnier</button>
+    </div>
+
+    <!-- Ajout rapide de tâche -->
+    <div class="add-row">
+      <input type="text" id="input-nouvelle-tache" placeholder="Nouvelle tâche..." style="flex:2; min-width:140px;" />
+      <select id="select-piece-ajout" style="flex:1;"></select>
+      <select id="select-rythme-ajout" style="flex:1;">
+        <option value="quotidien">Quotidien</option>
+        <option value="hebdo" selected>Hebdo</option>
+        <option value="mensuel">Mensuel</option>
+        <option value="saison">Saisonnier</option>
+      </select>
+      <button type="button" class="btn-primary" onclick="ajouterTache()">+</button>
+    </div>
+
+    <div id="liste-taches"></div>
+  </section>
+
+  <!-- =========================================================
+       ONGLET 3 : SUIVI ENTRETIEN & LINGE (JOURS ÉCOULÉS)
+       ========================================================= -->
+  <section id="pane-entretien" style="display:none;">
+    <div class="add-row">
+      <input type="text" id="input-nouvel-entretien" placeholder="Ex : Changer les draps, Détartrer..." style="flex:2;" />
+      <input type="number" id="input-freq-entretien" value="14" min="1" title="Fréquence conseillée (en jours)" style="width:72px;" />
+      <button type="button" class="btn-primary" onclick="ajouterEntretien()">+</button>
+    </div>
+    <div id="liste-entretien"></div>
+  </section>
+
+  <!-- =========================================================
+       ONGLET 4 : PRODUITS MÉNAGERS À RACHETER
+       ========================================================= -->
+  <section id="pane-courses" style="display:none;">
+    <div class="add-row">
+      <input type="text" id="input-produit" placeholder="Ex : Vinaigre blanc, éponges, lessive..." style="flex:1;" />
+      <button type="button" class="btn-primary" onclick="ajouterProduit()">+ Ajouter</button>
+    </div>
+    <div id="liste-produits"></div>
+  </section>
+
+  <!-- MODALE PERSONNALISER LE TITRE -->
+  <div class="modal-overlay" id="modal-titre">
+    <div class="modal-box">
+      <h2 style="margin-top:0;">✏️ Personnaliser mon espace</h2>
+      <label style="font-size:0.85rem; display:block; margin-bottom:4px;">Nom de l'application ou prénom :</label>
+      <input type="text" id="input-nom-app" placeholder="Ex : Le Petit Nid de Claire" style="width:100%; padding:8px; border-radius:10px; border:1px solid var(--bordure); margin-bottom:12px;" />
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn-pill" onclick="fermerModales()">Annuler</button>
+        <button type="button" class="btn-primary" onclick="sauverNomApp()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE À PROPOS -->
+  <div class="modal-overlay" id="modal-apropos">
+    <div class="modal-box">
+      <h2 style="margin-top:0;">🏡 À propos de Petit Nid</h2>
+      <p style="font-size:0.88rem; color:var(--texte-sec); line-height:1.5;">
+        <strong>100 % privé et hors-ligne :</strong> toutes vos tâches, suivis d'entretien et listes de produits sont enregistrés uniquement dans la mémoire de votre appareil. Aucune donnée n'est envoyée sur internet.
+      </p>
+      <button type="button" class="btn-primary" onclick="fermerModales()" style="width:100%;">Fermer</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>

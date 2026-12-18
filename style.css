@@ -1,0 +1,386 @@
+:root {
+  --font-scale: 1;
+  --theme: #82ab96;
+  --theme-clair: #e3efe9;
+  --theme-fond: #f6faf8;
+  --carte-bg: #ffffff;
+  --texte: #1f2d27;
+  --texte-sec: #5a6e65;
+  --bordure: #d3e2da;
+}
+
+body.dark {
+  --theme-fond: #121715;
+  --carte-bg: #1b221f;
+  --texte: #ebf3ef;
+  --texte-sec: #9eb3a9;
+  --bordure: #2d3a34;
+}
+
+body.access {
+  --font-scale: 1.16;
+  --theme: #000000;
+  --theme-clair: #ffff00;
+  --theme-fond: #ffffff;
+  --carte-bg: #ffffff;
+  --texte: #000000;
+  --texte-sec: #000000;
+  --bordure: #000000;
+}
+
+* { box-sizing: border-box; }
+html { font-size: calc(16px * var(--font-scale)); }
+
+body {
+  margin: 0 auto;
+  max-width: 520px;
+  padding: 12px 12px 70px;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--theme-fond);
+  color: var(--texte);
+  line-height: 1.45;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+h1, h2, .bento-hero-title {
+  font-family: 'Fraunces', 'Lora', Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+/* En-tête & Palette */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 100;
+}
+.top-bar h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--theme);
+  cursor: pointer;
+}
+.top-actions { display: flex; gap: 5px; align-items: center; }
+
+.btn-pill {
+  background: var(--carte-bg);
+  border: 1px solid var(--bordure);
+  color: var(--texte);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-pill:hover { border-color: var(--theme); }
+
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.pastille {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid var(--carte-bg);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+}
+.pastille.actif { border-color: var(--texte); transform: scale(1.16); }
+
+/* Navigation par onglets */
+.nav-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.nav-tab {
+  background: var(--carte-bg);
+  border: 1px solid var(--bordure);
+  color: var(--texte);
+  padding: 8px 4px;
+  border-radius: 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+.nav-tab.actif {
+  background: var(--theme);
+  color: #ffffff;
+  border-color: var(--theme);
+}
+body.access .nav-tab.actif { color: #ffff00; }
+
+/* =========================================================
+   ARCHITECTURE BENTO GRID
+   ========================================================= */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.bento-tile {
+  background: var(--carte-bg);
+  border: 1px solid var(--bordure);
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.bento-full { grid-column: span 2; }
+
+/* Tuile Héros colorée */
+.bento-hero {
+  background: var(--theme);
+  color: #ffffff;
+  border: none;
+}
+body.access .bento-hero { background: #000000; color: #ffff00; border: 2px solid #000000; }
+.bento-hero-top { display: flex; justify-content: space-between; align-items: center; }
+.bento-hero-title { font-size: 1.15rem; font-weight: 700; margin: 0; }
+.bento-hero-sub { font-size: 0.84rem; opacity: 0.92; margin: 4px 0 10px; }
+
+.progress-track-light {
+  width: 100%;
+  height: 9px;
+  background: rgba(255,255,255,0.28);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill-light {
+  height: 100%;
+  background: #ffffff;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* Tuile Pastel Doux (Mode 15 min / Chrono) */
+.bento-pastel {
+  background: var(--theme-clair);
+  border-color: transparent;
+}
+body.dark .bento-pastel { background: rgba(255,255,255,0.06); border-color: var(--bordure); }
+
+.tile-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texte-sec);
+  margin-bottom: 4px;
+}
+.tile-big-num {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--theme);
+  line-height: 1.15;
+}
+
+/* Grille des 10 pièces en tuiles Bento */
+.rooms-bento {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.room-card {
+  background: var(--carte-bg);
+  border: 1px solid var(--bordure);
+  border-radius: 18px;
+  padding: 12px;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.2s;
+}
+.room-card:hover { border-color: var(--theme); transform: translateY(-1px); }
+.room-card.done { border-color: var(--theme); background: var(--theme-clair); }
+body.dark .room-card.done { background: rgba(255,255,255,0.07); }
+
+.room-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.room-icon { font-size: 1.35rem; }
+.room-badge { font-size: 0.75rem; font-weight: 700; color: var(--theme); }
+.room-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background: var(--bordure);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--theme);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* Filtres de rythme & Tâches */
+.chips-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+.chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--bordure);
+  background: var(--carte-bg);
+  color: var(--texte);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chip.actif { background: var(--theme); color: #ffffff; border-color: var(--theme); }
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--carte-bg);
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  margin-bottom: 8px;
+}
+.task-left { display: flex; align-items: center; gap: 10px; flex: 1; cursor: pointer; }
+.task-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 2px solid var(--theme);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+.task-item.faite .task-check { background: var(--theme); }
+.task-item.faite .task-title { text-decoration: line-through; opacity: 0.6; }
+.task-meta { font-size: 0.74rem; color: var(--texte-sec); }
+
+/* Suivi entretien (jours écoulés) */
+.care-card {
+  background: var(--carte-bg);
+  border: 1px solid var(--bordure);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.care-days {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--theme-clair);
+  color: var(--theme);
+  margin-top: 3px;
+}
+.care-days.alerte { background: #fde8e8; color: #b91c1c; }
+
+/* Formulaires & Boutons */
+.add-row { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.add-row input, .add-row select {
+  padding: 8px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--bordure);
+  background: var(--carte-bg);
+  color: var(--texte);
+  font-size: 0.88rem;
+}
+.btn-primary {
+  background: var(--theme);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.btn-del {
+  background: transparent;
+  border: none;
+  color: var(--texte-sec);
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* Menu Profil & Modales */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 40px;
+  background: var(--carte-bg);
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+  padding: 6px;
+  min-width: 195px;
+  z-index: 999;
+}
+.dropdown-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--texte);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.dropdown-menu button:hover { background: var(--theme-clair); }
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 1200;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+.modal-overlay.ouvert { display: flex; }
+.modal-box {
+  background: var(--carte-bg);
+  border: 1px solid var(--bordure);
+  border-radius: 20px;
+  padding: 18px;
+  width: 100%;
+  max-width: 420px;
+}
+
+body.access .bento-tile,
+body.access .room-card,
+body.access .task-item,
+body.access .care-card,
+body.access .btn-pill {
+  border: 2px solid #000000 !important;
+}

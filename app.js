@@ -1,0 +1,430 @@
+// =========================================================
+// CONFIGURATION & DONNÉES PAR DÉFAUT (10 PIÈCES)
+// =========================================================
+const PIECES = [
+  { id: 'cuisine', nom: 'Cuisine', icon: '🍳' },
+  { id: 'chambre', nom: 'Chambre', icon: '🛏️' },
+  { id: 'salon', nom: 'Salon', icon: '🛋️' },
+  { id: 'entree', nom: 'Entrée', icon: '🚪' },
+  { id: 'sdb', nom: 'Salle de bain', icon: '🚿' },
+  { id: 'wc', nom: 'WC', icon: '🚽' },
+  { id: 'bureau', nom: 'Bureau', icon: '💻' },
+  { id: 'balcon', nom: 'Balcon', icon: '🌿' },
+  { id: 'cave', nom: 'Cave', icon: '🍷' },
+  { id: 'garage', nom: 'Garage', icon: '🚗' }
+];
+
+const RYTHMES_LABELS = {
+  quotidien: '☀️ Quotidien',
+  hebdo: '📅 Hebdo',
+  mensuel: '🗓️ Mensuel',
+  saison: '🍂 Saisonnier'
+};
+
+const THEMES = [
+  { id: 'sauge', main: '#82ab96', clair: '#e3efe9', fond: '#f6faf8' },
+  { id: 'rose', main: '#d88c9a', clair: '#fbeff1', fond: '#fff8f9' },
+  { id: 'lavande', main: '#9b8ec7', clair: '#efecf8', fond: '#f9f8fc' },
+  { id: 'bleu', main: '#6c9ec2', clair: '#e6f1f8', fond: '#f5fafd' },
+  { id: 'terracotta', main: '#d4846a', clair: '#faece7', fond: '#fdf8f6' },
+  { id: 'miel', main: '#d4a338', clair: '#fbf3df', fond: '#fdfbf4' },
+  { id: 'menthe', main: '#6bb89f', clair: '#e2f4ee', fond: '#f4fbf9' },
+  { id: 'prunelle', main: '#8c7aa9', clair: '#ece8f3', fond: '#f8f7fb' },
+  { id: 'lin', main: '#a89279', clair: '#f2ece6', fond: '#faf8f5' },
+  { id: 'ardoise', main: '#7a8b99', clair: '#e8edf1', fond: '#f6f8fa' }
+];
+
+const TACHES_DEFAUT = [
+  { id: 't1', piece: 'cuisine', texte: 'Vider / lancer le lave-vaisselle', rythme: 'quotidien', faite: false },
+  { id: 't2', piece: 'cuisine', texte: 'Nettoyer le plan de travail et l’évier', rythme: 'quotidien', faite: false },
+  { id: 't3', piece: 'cuisine', texte: 'Nettoyer les plaques de cuisson et le frigo', rythme: 'hebdo', faite: false },
+  { id: 't4', piece: 'chambre', texte: 'Aérer la pièce 15 minutes et faire le lit', rythme: 'quotidien', faite: false },
+  { id: 't5', piece: 'chambre', texte: 'Passer l’aspirateur et dépoussiérer', rythme: 'hebdo', faite: false },
+  { id: 't6', piece: 'salon', texte: 'Ranger les coussins / plaids et aérer', rythme: 'quotidien', faite: false },
+  { id: 't7', piece: 'salon', texte: 'Aspirer le canapé, tapis et sol', rythme: 'hebdo', faite: false },
+  { id: 't8', piece: 'entree', texte: 'Ranger les chaussures et manteaux', rythme: 'hebdo', faite: false },
+  { id: 't9', piece: 'sdb', texte: 'Nettoyer le lavabo et le miroir', rythme: 'hebdo', faite: false },
+  { id: 't10', piece: 'sdb', texte: 'Nettoyer la douche / baignoire', rythme: 'hebdo', faite: false },
+  { id: 't11', piece: 'wc', texte: 'Désinfecter la cuvette et la chasse d’eau', rythme: 'hebdo', faite: false },
+  { id: 't12', piece: 'bureau', texte: 'Trier les papiers et dépoussiérer l’écran', rythme: 'hebdo', faite: false },
+  { id: 't13', piece: 'balcon', texte: 'Arroser les plantes et balayer', rythme: 'hebdo', faite: false },
+  { id: 't14', piece: 'cave', texte: 'Aérer et vérifier le rangement', rythme: 'saison', faite: false },
+  { id: 't15', piece: 'garage', texte: 'Balayer le sol et trier les outils', rythme: 'saison', faite: false }
+];
+
+const ENTRETIEN_DEFAUT = [
+  { id: 'e1', nom: '🛏️ Changer les draps', freqJours: 14, derniereDate: new Date().toISOString().slice(0, 10) },
+  { id: 'e2', nom: '🧖 Laver les serviettes de bain', freqJours: 7, derniereDate: new Date().toISOString().slice(0, 10) },
+  { id: 'e3', nom: '☕ Détartrer la cafetière / bouilloire', freqJours: 30, derniereDate: new Date().toISOString().slice(0, 10) },
+  { id: 'e4', nom: '🧺 Nettoyer le filtre du lave-linge', freqJours: 45, derniereDate: new Date().toISOString().slice(0, 10) }
+];
+
+const PRODUITS_DEFAUT = [
+  { id: 'p1', nom: 'Vinaigre blanc ménager', achete: false },
+  { id: 'p2', nom: 'Éponges / chiffons microfibres', achete: false }
+];
+// =========================================================
+// ÉTAT LOCAL & SAUVEGARDE
+// =========================================================
+let taches = JSON.parse(localStorage.getItem('pn_taches')) || TACHES_DEFAUT;
+let entretiens = JSON.parse(localStorage.getItem('pn_entretiens')) || ENTRETIEN_DEFAUT;
+let produits = JSON.parse(localStorage.getItem('pn_produits')) || PRODUITS_DEFAUT;
+let themeId = localStorage.getItem('pn_theme') || 'sauge';
+let darkMode = localStorage.getItem('pn_dark') === '1';
+let accessMode = localStorage.getItem('pn_access') === '1';
+let nomApp = localStorage.getItem('pn_nom') || 'Petit Nid';
+
+let pieceFiltre = 'toutes';
+let rythmeFiltre = 'tous';
+
+function sauverTout() {
+  localStorage.setItem('pn_taches', JSON.stringify(taches));
+  localStorage.setItem('pn_entretiens', JSON.stringify(entretiens));
+  localStorage.setItem('pn_produits', JSON.stringify(produits));
+  rafraichirTout();
+}
+
+// =========================================================
+// THÈMES, MODE SOMBRE & NAVIGATION
+// =========================================================
+function appliquerTheme(id) {
+  themeId = id;
+  localStorage.setItem('pn_theme', id);
+  const t = THEMES.find(x => x.id === id) || THEMES[0];
+  document.documentElement.style.setProperty('--theme', t.main);
+  document.documentElement.style.setProperty('--theme-clair', t.clair);
+  if (!darkMode) {
+    document.documentElement.style.setProperty('--theme-fond', t.fond);
+  }
+  const meta = document.getElementById('meta-theme-color');
+  if (meta) meta.setAttribute('content', darkMode ? '#121715' : t.main);
+
+  document.getElementById('palette-themes').innerHTML = THEMES.map(th =>
+    `<span class="pastille ${th.id === themeId ? 'actif' : ''}" style="background:${th.main}" onclick="appliquerTheme('${th.id}')"></span>`
+  ).join('');
+}
+
+function toggleDark() {
+  darkMode = !darkMode;
+  localStorage.setItem('pn_dark', darkMode ? '1' : '0');
+  document.body.classList.toggle('dark', darkMode);
+  document.getElementById('btn-dark').innerText = darkMode ? '☀️' : '🌙';
+  appliquerTheme(themeId);
+}
+
+function toggleAccess() {
+  accessMode = !accessMode;
+  localStorage.setItem('pn_access', accessMode ? '1' : '0');
+  document.body.classList.toggle('access', accessMode);
+}
+
+function changerOnglet(tab) {
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('actif', b.dataset.tab === tab));
+  ['bento', 'taches', 'entretien', 'courses'].forEach(p => {
+    document.getElementById('pane-' + p).style.display = p === tab ? 'block' : 'none';
+  });
+}
+
+// =========================================================
+// VUE BENTO, CHRONO 15 MIN & ROULETTE TÂCHE RAPIDE
+// =========================================================
+let chronoInterval = null;
+let chronoSec = 900;
+
+function toggleChrono() {
+  const btn = document.getElementById('btn-chrono');
+  const aff = document.getElementById('chrono-affichage');
+  if (chronoInterval) {
+    clearInterval(chronoInterval);
+    chronoInterval = null;
+    chronoSec = 900;
+    aff.innerText = '15:00';
+    btn.innerText = '▶️ 15 min';
+    return;
+  }
+  btn.innerText = '⏹️ Stop';
+  chronoInterval = setInterval(() => {
+    chronoSec--;
+    if (chronoSec <= 0) {
+      toggleChrono();
+      aff.innerText = 'Bravo ✨';
+      return;
+    }
+    const m = String(Math.floor(chronoSec / 60)).padStart(2, '0');
+    const s = String(chronoSec % 60).padStart(2, '0');
+    aff.innerText = `${m}:${s}`;
+  }, 1000);
+}
+
+function piocherTacheRapide() {
+  const restantes = taches.filter(t => !t.faite);
+  const el = document.getElementById('roulette-texte');
+  if (!restantes.length) {
+    el.innerText = '🎉 Tout est déjà fait !';
+    return;
+  }
+  const choix = restantes[Math.floor(Math.random() * restantes.length)];
+  const p = PIECES.find(x => x.id === choix.piece);
+  el.innerText = `${p ? p.icon : '✨'} ${choix.texte}`;
+}
+
+function ouvrirPieceDepuisBento(pieceId) {
+  pieceFiltre = pieceId;
+  changerOnglet('taches');
+  rafraichirTout();
+}
+
+// =========================================================
+// GESTION DES TÂCHES, ENTRETIEN & PRODUITS
+// =========================================================
+function filtrerPiece(id) { pieceFiltre = id; rafraichirTout(); }
+function filtrerRythme(r) { rythmeFiltre = r; rafraichirTout(); }
+
+function toggleTache(id) {
+  const t = taches.find(x => x.id === id);
+  if (t) t.faite = !t.faite;
+  sauverTout();
+}
+
+function ajouterTache() {
+  const inp = document.getElementById('input-nouvelle-tache');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  taches.unshift({
+    id: 't' + Date.now(),
+    piece: document.getElementById('select-piece-ajout').value,
+    texte: txt,
+    rythme: document.getElementById('select-rythme-ajout').value,
+    faite: false
+  });
+  inp.value = '';
+  sauverTout();
+}
+
+function supprimerTache(id) {
+  taches = taches.filter(t => t.id !== id);
+  sauverTout();
+}
+
+function reinitialiserCoches() {
+  document.getElementById('menu-profil').style.display = 'none';
+  if (confirm('Décocher toutes les tâches pour démarrer un nouveau cycle ?')) {
+    taches.forEach(t => t.faite = false);
+    sauverTout();
+  }
+}
+
+function marquerEntretienFait(id) {
+  const e = entretiens.find(x => x.id === id);
+  if (e) e.derniereDate = new Date().toISOString().slice(0, 10);
+  sauverTout();
+}
+
+function ajouterEntretien() {
+  const inp = document.getElementById('input-nouvel-entretien');
+  const freq = parseInt(document.getElementById('input-freq-entretien').value, 10) || 14;
+  const nom = inp.value.trim();
+  if (!nom) return;
+  entretiens.unshift({
+    id: 'e' + Date.now(),
+    nom: '✨ ' + nom,
+    freqJours: freq,
+    derniereDate: new Date().toISOString().slice(0, 10)
+  });
+  inp.value = '';
+  sauverTout();
+}
+
+function supprimerEntretien(id) {
+  entretiens = entretiens.filter(e => e.id !== id);
+  sauverTout();
+}
+
+function toggleProduit(id) {
+  const p = produits.find(x => x.id === id);
+  if (p) p.achete = !p.achete;
+  sauverTout();
+}
+
+function ajouterProduit() {
+  const inp = document.getElementById('input-produit');
+  const nom = inp.value.trim();
+  if (!nom) return;
+  produits.unshift({ id: 'p' + Date.now(), nom, achete: false });
+  inp.value = '';
+  sauverTout();
+}
+
+function supprimerProduit(id) {
+  produits = produits.filter(p => p.id !== id);
+  sauverTout();
+}
+
+// =========================================================
+// RENDU GLOBAL
+// =========================================================
+function rafraichirTout() {
+  document.getElementById('titre-app').innerText = `🏡 ${nomApp} ✏️`;
+
+  // 1. Bento Héros & 10 Pièces
+  const total = taches.length;
+  const faites = taches.filter(t => t.faite).length;
+  const pctGlobal = total ? Math.round((faites / total) * 100) : 0;
+  document.getElementById('bento-pct').innerText = pctGlobal + ' %';
+  document.getElementById('bento-sub').innerText = `${faites} sur ${total} tâches réalisées`;
+  document.getElementById('bento-bar').style.width = pctGlobal + '%';
+
+  document.getElementById('grille-pieces').innerHTML = PIECES.map(p => {
+    const tp = taches.filter(t => t.piece === p.id);
+    const fp = tp.filter(t => t.faite).length;
+    const pct = tp.length ? Math.round((fp / tp.length) * 100) : 0;
+    const toutFait = tp.length > 0 && fp === tp.length;
+    return `<div class="room-card ${toutFait ? 'done' : ''}" onclick="ouvrirPieceDepuisBento('${p.id}')">
+      <div class="room-head">
+        <span class="room-icon">${p.icon}</span>
+        <span class="room-badge">${fp}/${tp.length}</span>
+      </div>
+      <div class="room-name">${p.nom}</div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+
+  // 2. Filtres & Liste des tâches
+  document.getElementById('filtre-pieces').innerHTML =
+    `<button type="button" class="chip ${pieceFiltre === 'toutes' ? 'actif' : ''}" onclick="filtrerPiece('toutes')">Toutes (${PIECES.length})</button>` +
+    PIECES.map(p => `<button type="button" class="chip ${pieceFiltre === p.id ? 'actif' : ''}" onclick="filtrerPiece('${p.id}')">${p.icon} ${p.nom}</button>`).join('');
+
+  document.querySelectorAll('#filtre-rythmes .chip').forEach(c => c.classList.toggle('actif', c.dataset.r === rythmeFiltre));
+
+  const selAjout = document.getElementById('select-piece-ajout');
+  if (!selAjout.options.length) {
+    selAjout.innerHTML = PIECES.map(p => `<option value="${p.id}">${p.icon} ${p.nom}</option>`).join('');
+  }
+  if (pieceFiltre !== 'toutes') selAjout.value = pieceFiltre;
+
+  const filtrees = taches.filter(t =>
+    (pieceFiltre === 'toutes' || t.piece === pieceFiltre) &&
+    (rythmeFiltre === 'tous' || t.rythme === rythmeFiltre)
+  );
+
+  document.getElementById('liste-taches').innerHTML = filtrees.length ? filtrees.map(t => {
+    const p = PIECES.find(x => x.id === t.piece);
+    return `<div class="task-item ${t.faite ? 'faite' : ''}">
+      <div class="task-left" onclick="toggleTache('${t.id}')">
+        <div class="task-check">${t.faite ? '✓' : ''}</div>
+        <div>
+          <div class="task-title" style="font-weight:600; font-size:0.9rem;">${t.texte.replace(/</g, '&lt;')}</div>
+          <div class="task-meta">${p ? p.icon + ' ' + p.nom : ''} • ${RYTHMES_LABELS[t.rythme] || ''}</div>
+        </div>
+      </div>
+      <button type="button" class="btn-del" onclick="supprimerTache('${t.id}')" title="Supprimer">✕</button>
+    </div>`;
+  }).join('') : `<div style="text-align:center; color:var(--texte-sec); padding:20px;">Aucune tâche pour ce filtre.</div>`;
+
+  // 3. Suivi entretien (calcul des jours écoulés)
+  const auj = new Date();
+  document.getElementById('liste-entretien').innerHTML = entretiens.map(e => {
+    const d = new Date(e.derniereDate + 'T12:00:00');
+    const jours = Math.max(0, Math.floor((auj - d) / 86400000));
+    const retard = jours >= e.freqJours;
+    return `<div class="care-card">
+      <div>
+        <div style="font-weight:700; font-size:0.92rem;">${e.nom.replace(/</g, '&lt;')}</div>
+        <span class="care-days ${retard ? 'alerte' : ''}">
+          ${jours === 0 ? "Fait aujourd'hui ✨" : `Il y a ${jours} j`} (conseillé : ${e.freqJours} j)
+        </span>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button type="button" class="btn-primary" style="padding:6px 10px; font-size:0.78rem;" onclick="marquerEntretienFait('${e.id}')">✓ Fait</button>
+        <button type="button" class="btn-del" onclick="supprimerEntretien('${e.id}')">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  // 4. Produits ménagers
+  document.getElementById('liste-produits').innerHTML = produits.length ? produits.map(pr =>
+    `<div class="task-item ${pr.achete ? 'faite' : ''}">
+      <div class="task-left" onclick="toggleProduit('${pr.id}')">
+        <div class="task-check">${pr.achete ? '✓' : ''}</div>
+        <div class="task-title" style="font-weight:600; font-size:0.9rem;">${pr.nom.replace(/</g, '&lt;')}</div>
+      </div>
+      <button type="button" class="btn-del" onclick="supprimerProduit('${pr.id}')">✕</button>
+    </div>`
+  ).join('') : `<div style="text-align:center; color:var(--texte-sec); padding:20px;">Aucun produit à racheter.</div>`;
+}
+
+// =========================================================
+// PROFIL, MODALES & EXPORT / IMPORT JSON
+// =========================================================
+function toggleMenuProfil() {
+  const m = document.getElementById('menu-profil');
+  m.style.display = m.style.display === 'block' ? 'none' : 'block';
+}
+
+function ouvrirModalTitre() {
+  document.getElementById('menu-profil').style.display = 'none';
+  document.getElementById('input-nom-app').value = nomApp;
+  document.getElementById('modal-titre').classList.add('ouvert');
+}
+
+function ouvrirAPropos() {
+  document.getElementById('menu-profil').style.display = 'none';
+  document.getElementById('modal-apropos').classList.add('ouvert');
+}
+
+function fermerModales() {
+  document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('ouvert'));
+}
+
+function sauverNomApp() {
+  const val = document.getElementById('input-nom-app').value.trim();
+  if (val) {
+    nomApp = val;
+    localStorage.setItem('pn_nom', nomApp);
+    rafraichirTout();
+  }
+  fermerModales();
+}
+
+function exporterJSON() {
+  document.getElementById('menu-profil').style.display = 'none';
+  const blob = new Blob([JSON.stringify({ taches, entretiens, produits, nomApp }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `petit_nid_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+}
+
+function importerJSON(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (Array.isArray(data.taches)) taches = data.taches;
+      if (Array.isArray(data.entretiens)) entretiens = data.entretiens;
+      if (Array.isArray(data.produits)) produits = data.produits;
+      if (data.nomApp) { nomApp = data.nomApp; localStorage.setItem('pn_nom', nomApp); }
+      sauverTout();
+      alert('Sauvegarde restaurée avec succès !');
+    } catch {
+      alert('Fichier invalide.');
+    }
+  };
+  r.readAsText(f);
+  e.target.value = '';
+}
+
+// =========================================================
+// INITIALISATION
+// =========================================================
+if (darkMode) { document.body.classList.add('dark'); document.getElementById('btn-dark').innerText = '☀️'; }
+if (accessMode) { document.body.classList.add('access'); }
+appliquerTheme(themeId);
+rafraichirTout();
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
