@@ -140,7 +140,7 @@
     <div class="modal-box">
       <h2 style="margin-top:0;">✏️ Personnaliser mon espace</h2>
       <label style="font-size:0.85rem; display:block; margin-bottom:4px;">Votre prénom (laisser vide pour « Le P'tit nid ») :</label>
-      <input type="text" id="input-nom-app" placeholder="Ex : Claire" style="width:100%; padding:8px; border-radius:10px; border:1px solid var(--bordure); margin-bottom:12px;" />
+      <input type="text" id="input-nom-app" placeholder="Ex : Claire" onkeydown="if(event.key==='Enter'){ event.preventDefault(); sauverNomApp(); }" style="width:100%; padding:8px; border-radius:10px; border:1px solid var(--bordure); margin-bottom:12px;" />
 	  <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button type="button" class="btn-pill" onclick="fermerModales()">Annuler</button>
         <button type="button" class="btn-primary" onclick="sauverNomApp()">Enregistrer</button>
