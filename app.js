@@ -72,7 +72,8 @@ let produits = JSON.parse(localStorage.getItem('pn_produits')) || PRODUITS_DEFAU
 let themeId = localStorage.getItem('pn_theme') || 'sauge';
 let darkMode = localStorage.getItem('pn_dark') === '1';
 let accessMode = localStorage.getItem('pn_access') === '1';
-let nomApp = localStorage.getItem('pn_nom') || 'Petit Nid';
+let prenomApp = localStorage.getItem('pn_prenom') || '';
+
 
 let pieceFiltre = 'toutes';
 let rythmeFiltre = 'tous';
@@ -264,7 +265,10 @@ function supprimerProduit(id) {
 // RENDU GLOBAL
 // =========================================================
 function rafraichirTout() {
-  document.getElementById('titre-app').innerText = `🏡 ${nomApp} ✏️`;
+  const titreFormate = prenomApp ? `Le P'tit nid de ${prenomApp}` : `Le P'tit nid`;
+  document.getElementById('titre-app').innerText = `🏡 ${titreFormate} ✏️`;
+  document.title = titreFormate;
+
 
   // 1. Bento Héros & 10 Pièces
   const total = taches.length;
@@ -363,7 +367,7 @@ function toggleMenuProfil() {
 
 function ouvrirModalTitre() {
   document.getElementById('menu-profil').style.display = 'none';
-  document.getElementById('input-nom-app').value = nomApp;
+  document.getElementById('input-nom-app').value = prenomApp;
   document.getElementById('modal-titre').classList.add('ouvert');
 }
 
@@ -377,18 +381,15 @@ function fermerModales() {
 }
 
 function sauverNomApp() {
-  const val = document.getElementById('input-nom-app').value.trim();
-  if (val) {
-    nomApp = val;
-    localStorage.setItem('pn_nom', nomApp);
-    rafraichirTout();
-  }
+  prenomApp = document.getElementById('input-nom-app').value.trim();
+  localStorage.setItem('pn_prenom', prenomApp);
+  rafraichirTout();
   fermerModales();
 }
 
 function exporterJSON() {
   document.getElementById('menu-profil').style.display = 'none';
-  const blob = new Blob([JSON.stringify({ taches, entretiens, produits, nomApp }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ taches, entretiens, produits, prenomApp }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `petit_nid_${new Date().toISOString().slice(0, 10)}.json`;
@@ -405,7 +406,7 @@ function importerJSON(e) {
       if (Array.isArray(data.taches)) taches = data.taches;
       if (Array.isArray(data.entretiens)) entretiens = data.entretiens;
       if (Array.isArray(data.produits)) produits = data.produits;
-      if (data.nomApp) { nomApp = data.nomApp; localStorage.setItem('pn_nom', nomApp); }
+      if (data.prenomApp !== undefined) { prenomApp = data.prenomApp; localStorage.setItem('pn_prenom', prenomApp); }
       sauverTout();
       alert('Sauvegarde restaurée avec succès !');
     } catch {

@@ -14,7 +14,7 @@
 
   <!-- EN-TÊTE -->
   <header class="top-bar">
-    <h1 id="titre-app" onclick="ouvrirModalTitre()" title="Personnaliser le nom">🏡 Petit Nid ✏️</h1>
+        <h1 id="titre-app" onclick="ouvrirModalTitre()" title="Personnaliser le prénom">🏡 Le P'tit nid ✏️</h1>
     <div class="top-actions">
       <button type="button" class="btn-pill" id="btn-dark" onclick="toggleDark()">🌙</button>
       <button type="button" class="btn-pill" id="btn-access" onclick="toggleAccess()" title="Lisibilité +">👁️</button>
@@ -139,9 +139,9 @@
   <div class="modal-overlay" id="modal-titre">
     <div class="modal-box">
       <h2 style="margin-top:0;">✏️ Personnaliser mon espace</h2>
-      <label style="font-size:0.85rem; display:block; margin-bottom:4px;">Nom de l'application ou prénom :</label>
-      <input type="text" id="input-nom-app" placeholder="Ex : Le Petit Nid de Claire" style="width:100%; padding:8px; border-radius:10px; border:1px solid var(--bordure); margin-bottom:12px;" />
-      <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <label style="font-size:0.85rem; display:block; margin-bottom:4px;">Votre prénom (laisser vide pour « Le P'tit nid ») :</label>
+      <input type="text" id="input-nom-app" placeholder="Ex : Claire" style="width:100%; padding:8px; border-radius:10px; border:1px solid var(--bordure); margin-bottom:12px;" />
+	  <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button type="button" class="btn-pill" onclick="fermerModales()">Annuler</button>
         <button type="button" class="btn-primary" onclick="sauverNomApp()">Enregistrer</button>
       </div>
@@ -159,6 +159,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
