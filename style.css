@@ -413,3 +413,115 @@ body.access .sub-toolbar .btn-pill.actif {
   background: #000000;
   color: #ffff00;
 }
+
+/* =========================================================
+   FOND D'ÉCRAN DYNAMIQUE & VERRE DÉPOLI SUR LES TUILES
+   ========================================================= */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: linear-gradient(var(--theme), var(--theme)), url("./fond.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-blend-mode: color;
+  filter: grayscale(35%) contrast(1.05);
+  opacity: 0.16;
+  transition: opacity 0.35s ease;
+}
+
+body.dark::before {
+  opacity: 0.14;
+  filter: grayscale(40%) brightness(0.85);
+}
+
+body.access::before {
+  display: none;
+}
+
+.top-bar, .sub-toolbar, .palette, .nav-tabs, section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Effet verre dépoli léger sur les tuiles Bento */
+.bento-tile:not(.bento-hero),
+.room-card,
+.task-item,
+.care-card {
+  background: color-mix(in srgb, var(--carte-bg) 86%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* =========================================================
+   ÉCRAN DE DÉMARRAGE À L'OUVERTURE (SPLASH SCREEN)
+   ========================================================= */
+#splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: var(--theme-fond);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+#splash-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--theme), var(--theme)), url("./fond.png");
+  background-size: cover;
+  background-position: center center;
+  background-blend-mode: color;
+  filter: grayscale(30%);
+  opacity: 0.25;
+}
+
+#splash-screen.cache {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 32px;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--carte-bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--bordure);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  animation: splashPop 0.5s ease-out;
+}
+
+.splash-logo {
+  width: 92px;
+  height: 92px;
+  border-radius: 22px;
+  object-fit: cover;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.splash-title {
+  font-family: 'Fraunces', 'Lora', Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--theme);
+}
+
+@keyframes splashPop {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}

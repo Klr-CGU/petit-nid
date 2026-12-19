@@ -467,6 +467,21 @@ if (accessMode) { document.body.classList.add('access'); document.getElementById
 appliquerTheme(themeId);
 rafraichirTout();
 
+// =========================================================
+// GESTION DE L'ÉCRAN DE DÉMARRAGE (SPLASH SCREEN)
+// =========================================================
+const splashEl = document.getElementById('splash-screen');
+if (splashEl) {
+  const splashTitle = splashEl.querySelector('.splash-title');
+  if (splashTitle && prenomApp) {
+    splashTitle.innerText = `Le P'tit nid de ${prenomApp}`;
+  }
+  setTimeout(() => {
+    splashEl.classList.add('cache');
+  }, 1300);
+}
+
+
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
