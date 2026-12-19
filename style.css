@@ -352,7 +352,7 @@ body.dark .room-card.done { background: rgba(255,255,255,0.07); }
   padding: 6px;
   min-width: 195px;
   z-index: 999;
-
+}
 
 .dropdown-menu button {
   display: block;
@@ -443,10 +443,15 @@ body.access::before {
   display: none;
 }
 
-.top-bar, .sub-toolbar, .palette, .nav-tabs, section {
+.sub-toolbar, .palette, .nav-tabs, section {
   position: relative;
   z-index: 1;
 }
+.top-bar {
+  position: relative;
+  z-index: 100;
+}
+
 
 /* Effet verre dépoli léger sur les tuiles Bento */
 .bento-tile:not(.bento-hero),
