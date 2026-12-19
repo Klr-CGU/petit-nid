@@ -249,6 +249,49 @@ function supprimerTache(id) {
   sauverTout();
 }
 
+function ouvrirEditTache(id) {
+  const t = taches.find(x => x.id === id);
+  if (!t) return;
+
+  document.getElementById('edit-tache-id').value = t.id;
+  document.getElementById('edit-tache-texte').value = t.texte;
+
+  const selPiece = document.getElementById('edit-tache-piece');
+  selPiece.innerHTML = PIECES.map(p => `<option value="${p.id}">${p.icon} ${p.nom}</option>`).join('');
+  selPiece.value = t.piece;
+
+  document.getElementById('edit-tache-rythme').value = t.rythme;
+  document.getElementById('modal-edit-tache').classList.add('ouvert');
+}
+
+function sauverEditTache() {
+  const id = document.getElementById('edit-tache-id').value;
+  const texte = document.getElementById('edit-tache-texte').value.trim();
+  if (!texte) return;
+
+  const t = taches.find(x => x.id === id);
+  if (t) {
+    t.texte = texte;
+    t.piece = document.getElementById('edit-tache-piece').value;
+    t.rythme = document.getElementById('edit-tache-rythme').value;
+    sauverTout();
+  }
+  fermerModales();
+}
+
+function modifierFreqEntretien(id) {
+  const e = entretiens.find(x => x.id === id);
+  if (!e) return;
+  const saisie = prompt(`Nouvelle fréquence (en jours) pour "${e.nom}" :`, e.freqJours);
+  if (saisie === null) return;
+  const jours = parseInt(saisie, 10);
+  if (jours && jours >= 1) {
+    e.freqJours = jours;
+    sauverTout();
+  }
+}
+
+
 function reinitialiserCoches() {
   document.getElementById('menu-profil').style.display = 'none';
   if (confirm('Décocher toutes les tâches pour démarrer un nouveau cycle ?')) {
@@ -353,7 +396,7 @@ function rafraichirTout() {
     (rythmeFiltre === 'tous' || t.rythme === rythmeFiltre)
   );
 
-  document.getElementById('liste-taches').innerHTML = filtrees.length ? filtrees.map(t => {
+ document.getElementById('liste-taches').innerHTML = filtrees.length ? filtrees.map(t => {
     const p = PIECES.find(x => x.id === t.piece);
     return `<div class="task-item ${t.faite ? 'faite' : ''}">
       <div class="task-left" onclick="toggleTache('${t.id}')">
@@ -363,12 +406,15 @@ function rafraichirTout() {
           <div class="task-meta">${p ? p.icon + ' ' + p.nom : ''} • ${RYTHMES_LABELS[t.rythme] || ''}</div>
         </div>
       </div>
-      <button type="button" class="btn-del" onclick="supprimerTache('${t.id}')" title="Supprimer">✕</button>
+      <div style="display:flex; gap:4px; align-items:center;">
+        <button type="button" class="btn-del" onclick="ouvrirEditTache('${t.id}')" title="Modifier">✏️</button>
+        <button type="button" class="btn-del" onclick="supprimerTache('${t.id}')" title="Supprimer">✕</button>
+      </div>
     </div>`;
   }).join('') : `<div style="text-align:center; color:var(--texte-sec); padding:20px;">Aucune tâche pour ce filtre.</div>`;
-
+  
   // 3. Suivi entretien (calcul des jours écoulés)
-  const auj = new Date();
+const auj = new Date();
   document.getElementById('liste-entretien').innerHTML = entretiens.map(e => {
     const d = new Date(e.derniereDate + 'T12:00:00');
     const jours = Math.max(0, Math.floor((auj - d) / 86400000));
@@ -382,6 +428,7 @@ function rafraichirTout() {
       </div>
       <div style="display:flex; gap:6px; align-items:center;">
         <button type="button" class="btn-primary" style="padding:6px 10px; font-size:0.78rem;" onclick="marquerEntretienFait('${e.id}')">✓ Fait</button>
+        <button type="button" class="btn-del" onclick="modifierFreqEntretien('${e.id}')" title="Modifier la fréquence">✏️</button>
         <button type="button" class="btn-del" onclick="supprimerEntretien('${e.id}')">✕</button>
       </div>
     </div>`;

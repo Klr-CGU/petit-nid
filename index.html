@@ -171,6 +171,34 @@
       <button type="button" class="btn-primary" onclick="fermerModales()" style="width:100%;">Fermer</button>
     </div>
   </div>
+  
+  <!-- MODALE ÉDITER UNE TÂCHE -->
+  <div class="modal-overlay" id="modal-edit-tache">
+    <div class="modal-box">
+      <h2 style="margin-top:0;">✏️ Modifier la tâche</h2>
+      <input type="hidden" id="edit-tache-id" />
+      
+      <label style="font-size:0.85rem; display:block; margin-bottom:4px;">Nom de la tâche :</label>
+      <input type="text" id="edit-tache-texte" style="width:100%; padding:8px; border-radius:10px; border:1px solid var(--bordure); margin-bottom:10px;" />
+
+      <label style="font-size:0.85rem; display:block; margin-bottom:4px;">Pièce :</label>
+      <select id="edit-tache-piece" style="width:100%; padding:8px; border-radius:10px; border:1px solid var(--bordure); margin-bottom:10px;"></select>
+
+      <label style="font-size:0.85rem; display:block; margin-bottom:4px;">Fréquence :</label>
+      <select id="edit-tache-rythme" style="width:100%; padding:8px; border-radius:10px; border:1px solid var(--bordure); margin-bottom:14px;">
+        <option value="quotidien">☀️ Quotidien</option>
+        <option value="hebdo">📅 Hebdo</option>
+        <option value="mensuel">🗓️ Mensuel</option>
+        <option value="saison">🍂 Saisonnier</option>
+      </select>
+
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn-pill" onclick="fermerModales()">Annuler</button>
+        <button type="button" class="btn-primary" onclick="sauverEditTache()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
 
   <script src="app.js?v=4"></script>
 </body>
