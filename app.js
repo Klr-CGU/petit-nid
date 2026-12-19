@@ -65,6 +65,19 @@ const PRODUITS_DEFAUT = [
   { id: 'p1', nom: 'Vinaigre blanc ménager', achete: false },
   { id: 'p2', nom: 'Éponges / chiffons microfibres', achete: false }
 ];
+
+const BADGES_DEF = [
+  { id: 'b_premier', icon: '🌱', nom: 'Premier pas', desc: 'Cocher sa 1ère tâche' },
+  { id: 'b_10', icon: '🧹', nom: 'Oisillon motivé', desc: '10 tâches accomplies' },
+  { id: 'b_50', icon: '✨', nom: 'Fée du logis', desc: '50 tâches accomplies' },
+  { id: 'b_150', icon: '👑', nom: 'Reine / Roi du nid', desc: '150 tâches accomplies' },
+  { id: 'b_piece', icon: '🏡', nom: 'Pièce impeccable', desc: 'Finir 100 % d’une pièce' },
+  { id: 'b_maison', icon: '🌈', nom: 'Nid tout propre', desc: '100 % de la maison faite' },
+  { id: 'b_chrono', icon: '⚡', nom: 'Coup de boost', desc: 'Finir un chrono de 15 min' },
+  { id: 'b_entretien', icon: '🧺', nom: 'Soin & Entretien', desc: 'Valider 5 entretiens' }
+];
+
+
 // =========================================================
 // ÉTAT LOCAL & SAUVEGARDE
 // =========================================================
@@ -75,6 +88,12 @@ let themeId = localStorage.getItem('pn_theme') || 'vert-fonce';
 let darkMode = localStorage.getItem('pn_dark') === '1';
 let accessMode = localStorage.getItem('pn_access') === '1';
 let prenomApp = localStorage.getItem('pn_prenom') || '';
+let stats = JSON.parse(localStorage.getItem('pn_stats')) || {
+  tachesTotal: 0,
+  chronosTotal: 0,
+  entretiensTotal: 0,
+  debloques: {} // ex: { b_premier: '2026-12-19' }
+};
 
 
 let pieceFiltre = 'toutes';
@@ -84,8 +103,11 @@ function sauverTout() {
   localStorage.setItem('pn_taches', JSON.stringify(taches));
   localStorage.setItem('pn_entretiens', JSON.stringify(entretiens));
   localStorage.setItem('pn_produits', JSON.stringify(produits));
+  localStorage.setItem('pn_stats', JSON.stringify(stats));
+  verifierBadges();
   rafraichirTout();
 }
+
 
 // =========================================================
 // THÈMES, MODE SOMBRE & NAVIGATION
@@ -188,11 +210,14 @@ function toggleChrono() {
   btn.innerText = '⏹️ Stop';
   chronoInterval = setInterval(() => {
     chronoSec--;
-    if (chronoSec <= 0) {
+        if (chronoSec <= 0) {
       toggleChrono();
       aff.innerText = 'Bravo ✨';
+      stats.chronosTotal = (stats.chronosTotal || 0) + 1;
+      sauverTout();
       return;
     }
+
     const m = String(Math.floor(chronoSec / 60)).padStart(2, '0');
     const s = String(chronoSec % 60).padStart(2, '0');
     aff.innerText = `${m}:${s}`;
@@ -225,9 +250,13 @@ function filtrerRythme(r) { rythmeFiltre = r; rafraichirTout(); }
 
 function toggleTache(id) {
   const t = taches.find(x => x.id === id);
-  if (t) t.faite = !t.faite;
+  if (t) {
+    t.faite = !t.faite;
+    if (t.faite) stats.tachesTotal = (stats.tachesTotal || 0) + 1;
+  }
   sauverTout();
 }
+
 
 function ajouterTache() {
   const inp = document.getElementById('input-nouvelle-tache');
@@ -349,6 +378,68 @@ function supprimerProduit(id) {
 // =========================================================
 // RENDU GLOBAL
 // =========================================================
+
+function verifierBadges() {
+  const auj = new Date().toISOString().slice(0, 10);
+  if (!stats.debloques) stats.debloques = {};
+
+  const unePiece100 = PIECES.some(p => {
+    const tp = taches.filter(t => t.piece === p.id);
+    return tp.length > 0 && tp.every(t => t.faite);
+  });
+  const maison100 = taches.length > 0 && taches.every(t => t.faite);
+
+  const conditions = {
+    b_premier: (stats.tachesTotal || 0) >= 1,
+    b_10: (stats.tachesTotal || 0) >= 10,
+    b_50: (stats.tachesTotal || 0) >= 50,
+    b_150: (stats.tachesTotal || 0) >= 150,
+    b_piece: unePiece100,
+    b_maison: maison100,
+    b_chrono: (stats.chronosTotal || 0) >= 1,
+    b_entretien: (stats.entretiensTotal || 0) >= 5
+  };
+
+  let nouveauBadge = null;
+  BADGES_DEF.forEach(b => {
+    if (conditions[b.id] && !stats.debloques[b.id]) {
+      stats.debloques[b.id] = auj;
+      nouveauBadge = b;
+    }
+  });
+
+  if (nouveauBadge) {
+    localStorage.setItem('pn_stats', JSON.stringify(stats));
+    afficherToastBadge(nouveauBadge);
+  }
+}
+
+function afficherToastBadge(badge) {
+  const toast = document.getElementById('badge-toast');
+  if (!toast) return;
+  toast.innerText = `🎉 Trophée débloqué : ${badge.icon} ${badge.nom} !`;
+  toast.classList.add('visible');
+  setTimeout(() => toast.classList.remove('visible'), 3600);
+}
+
+function ouvrirModalBadges() {
+  const nbDebloques = Object.keys(stats.debloques || {}).length;
+  document.getElementById('modal-badges-count').innerText = `${nbDebloques} / ${BADGES_DEF.length}`;
+
+  document.getElementById('grille-badges').innerHTML = BADGES_DEF.map(b => {
+    const dateObtention = stats.debloques ? stats.debloques[b.id] : null;
+    return `<div class="badge-card ${dateObtention ? 'debloque' : 'verrouille'}">
+      <div class="badge-icon">${b.icon}</div>
+      <div class="badge-name">${b.nom}</div>
+      <div class="badge-desc">${b.desc}</div>
+      <div class="badge-date">${dateObtention ? '✓ Le ' + dateObtention.split('-').reverse().join('/') : '🔒 Verrouillé'}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('modal-badges').classList.add('ouvert');
+}
+
+
 function rafraichirTout() {
   const titreFormate = prenomApp ? `Le P'tit nid de ${prenomApp}` : `Le P'tit nid`;
   document.getElementById('titre-app').innerText = `🏡 ${titreFormate} ✏️`;
@@ -362,6 +453,14 @@ function rafraichirTout() {
   document.getElementById('bento-pct').innerText = pctGlobal + ' %';
   document.getElementById('bento-sub').innerText = `${faites} sur ${total} tâches réalisées`;
   document.getElementById('bento-bar').style.width = pctGlobal + '%';
+  const debloquesIds = Object.keys(stats.debloques || {});
+  const elResume = document.getElementById('bento-badges-resume');
+  const elIcons = document.getElementById('bento-badges-icons');
+  if (elResume && elIcons) {
+    elResume.innerText = `${debloquesIds.length} / ${BADGES_DEF.length} débloqués (${stats.tachesTotal || 0} tâches au total)`;
+    const derniers = BADGES_DEF.filter(b => debloquesIds.includes(b.id)).slice(-4);
+    elIcons.innerText = derniers.length ? derniers.map(b => b.icon).join(' ') : '🔒';
+  }
 
   document.getElementById('grille-pieces').innerHTML = PIECES.map(p => {
     const tp = taches.filter(t => t.piece === p.id);
@@ -478,7 +577,7 @@ function sauverNomApp() {
 
 function exporterJSON() {
   document.getElementById('menu-profil').style.display = 'none';
-  const blob = new Blob([JSON.stringify({ taches, entretiens, produits, prenomApp }, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ taches, entretiens, produits, prenomApp, stats }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `petit_nid_${new Date().toISOString().slice(0, 10)}.json`;
@@ -496,6 +595,7 @@ function importerJSON(e) {
       if (Array.isArray(data.entretiens)) entretiens = data.entretiens;
       if (Array.isArray(data.produits)) produits = data.produits;
       if (data.prenomApp !== undefined) { prenomApp = data.prenomApp; localStorage.setItem('pn_prenom', prenomApp); }
+      if (data.stats && typeof data.stats === 'object') stats = data.stats;
       sauverTout();
       alert('Sauvegarde restaurée avec succès !');
     } catch {

@@ -73,6 +73,17 @@
         </div>
       </div>
 
+<!-- Tuile Badges & Trophées -->
+      <div class="bento-tile bento-full" onclick="ouvrirModalBadges()" style="cursor:pointer;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="tile-kicker">🏆 Mes trophées</div>
+            <div id="bento-badges-resume" style="font-size:0.88rem; font-weight:700; margin-top:2px;">0 / 8 débloqués</div>
+          </div>
+          <div id="bento-badges-icons" style="font-size:1.35rem; letter-spacing:4px;">🔒</div>
+        </div>
+      </div>
+
       <!-- Tuile Chrono 15 min -->
       <div class="bento-tile bento-pastel">
         <div>
@@ -89,7 +100,19 @@
           <div id="roulette-texte" style="font-size:0.84rem; font-weight:600; margin-top:2px;">Besoin d'une idée rapide ?</div>
         </div>
         <button type="button" class="btn-pill" onclick="piocherTacheRapide()" style="margin-top:8px; width:100%;">Piocher</button>
+      </div
+	  
+	   <!-- Tuile Badges & Trophées -->
+      <div class="bento-tile bento-full" onclick="ouvrirModalBadges()" style="cursor:pointer;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="tile-kicker">🏆 Mes trophées</div>
+            <div id="bento-badges-resume" style="font-size:0.88rem; font-weight:700; margin-top:2px;">0 / 8 débloqués</div>
+          </div>
+          <div id="bento-badges-icons" style="font-size:1.35rem; letter-spacing:4px;">🌱</div>
+        </div>
       </div>
+
     </div>
 
     <h2 style="font-size:1.05rem; margin:0 0 8px 2px;">Les 10 pièces de la maison</h2>
@@ -199,7 +222,23 @@
     </div>
   </div>
 
+  <!-- MODALE DES BADGES -->
+  <div class="modal-overlay" id="modal-badges">
+    <div class="modal-box" style="max-height:82vh; overflow-y:auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0;">🏆 Mes trophées</h2>
+        <span id="modal-badges-count" style="font-size:0.82rem; font-weight:700; color:var(--theme);">0 / 8</span>
+      </div>
+      <div id="grille-badges" class="badges-grid"></div>
+      <button type="button" class="btn-primary" onclick="fermerModales()" style="width:100%; margin-top:14px;">Fermer</button>
+    </div>
+  </div>
 
-  <script src="app.js?v=4"></script>
+  <!-- NOTIFICATION DE NOUVEAU BADGE (TOAST) -->
+  <div id="badge-toast" class="badge-toast"></div>
+
+
+  <script src="app.js?v=4"></script
+  
 </body>
 </html>

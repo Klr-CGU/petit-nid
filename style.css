@@ -531,3 +531,84 @@ body.access::before {
   from { opacity: 0; transform: scale(0.92); }
   to { opacity: 1; transform: scale(1); }
 }
+
+
+/* =========================================================
+   SYSTÈME DE BADGES & NOTIFICATION
+   ========================================================= */
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.badge-card {
+  border: 1px solid var(--bordure);
+  border-radius: 16px;
+  padding: 10px;
+  text-align: center;
+  background: var(--theme-fond);
+  transition: transform 0.2s;
+}
+
+.badge-card.debloque {
+  background: var(--theme-clair);
+  border-color: var(--theme);
+}
+
+body.dark .badge-card.debloque {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.badge-card.verrouille {
+  opacity: 0.48;
+  filter: grayscale(100%);
+}
+
+.badge-icon {
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+
+.badge-name {
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--texte);
+}
+
+.badge-desc {
+  font-size: 0.72rem;
+  color: var(--texte-sec);
+  margin-top: 2px;
+}
+
+.badge-date {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--theme);
+  margin-top: 4px;
+}
+
+.badge-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--theme);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+  white-space: nowrap;
+}
+
+.badge-toast.visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
