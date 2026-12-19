@@ -22,17 +22,19 @@ const RYTHMES_LABELS = {
 };
 
 const THEMES = [
-  { id: 'sauge', main: '#82ab96', clair: '#e3efe9', fond: '#f6faf8' },
-  { id: 'rose', main: '#d88c9a', clair: '#fbeff1', fond: '#fff8f9' },
-  { id: 'lavande', main: '#9b8ec7', clair: '#efecf8', fond: '#f9f8fc' },
-  { id: 'bleu', main: '#6c9ec2', clair: '#e6f1f8', fond: '#f5fafd' },
-  { id: 'terracotta', main: '#d4846a', clair: '#faece7', fond: '#fdf8f6' },
-  { id: 'miel', main: '#d4a338', clair: '#fbf3df', fond: '#fdfbf4' },
-  { id: 'menthe', main: '#6bb89f', clair: '#e2f4ee', fond: '#f4fbf9' },
-  { id: 'prunelle', main: '#8c7aa9', clair: '#ece8f3', fond: '#f8f7fb' },
-  { id: 'lin', main: '#a89279', clair: '#f2ece6', fond: '#faf8f5' },
-  { id: 'ardoise', main: '#7a8b99', clair: '#e8edf1', fond: '#f6f8fa' }
+  { id: 'rouge',      nom: 'Rouge pastel',     main: '#e5989b', clair: '#fbeeed', fond: '#fdf8f8' },
+  { id: 'orange',     nom: 'Orange abricot',   main: '#ebb088', clair: '#fcf0e8', fond: '#fef9f6' },
+  { id: 'jaune',      nom: 'Jaune vanille',    main: '#e6cc7a', clair: '#fbf6e4', fond: '#fdfbf4' },
+  { id: 'blanc',      nom: 'Blanc crème',      main: '#cfc9be', clair: '#f4f2ed', fond: '#fcfbf9' },
+  { id: 'gris',       nom: 'Gris perle',       main: '#adb5bd', clair: '#eef0f2', fond: '#f8f9fa' },
+  { id: 'bleu-clair', nom: 'Bleu ciel',        main: '#96c5e3', clair: '#e8f3fa', fond: '#f5fafd' },
+  { id: 'bleu-fonce', nom: 'Bleu ardoise',     main: '#89a2cc', clair: '#e6ecf5', fond: '#f5f7fb' },
+  { id: 'vert-clair', nom: 'Vert menthe',      main: '#96cfb0', clair: '#e6f5ed', fond: '#f5fbf8' },
+  { id: 'vert-fonce', nom: 'Vert sauge',       main: '#82ab96', clair: '#e3efe9', fond: '#f6faf8' },
+  { id: 'lilas',      nom: 'Lilas doux',       main: '#b6a6d6', clair: '#f0ecf8', fond: '#f9f7fc' },
+  { id: 'marron',     nom: 'Marron glacé',     main: '#bfa393', clair: '#f3ece8', fond: '#faf7f5' }
 ];
+
 
 const TACHES_DEFAUT = [
   { id: 't1', piece: 'cuisine', texte: 'Vider / lancer le lave-vaisselle', rythme: 'quotidien', faite: false },
@@ -69,7 +71,7 @@ const PRODUITS_DEFAUT = [
 let taches = JSON.parse(localStorage.getItem('pn_taches')) || TACHES_DEFAUT;
 let entretiens = JSON.parse(localStorage.getItem('pn_entretiens')) || ENTRETIEN_DEFAUT;
 let produits = JSON.parse(localStorage.getItem('pn_produits')) || PRODUITS_DEFAUT;
-let themeId = localStorage.getItem('pn_theme') || 'sauge';
+let themeId = localStorage.getItem('pn_theme') || 'vert-fonce';
 let darkMode = localStorage.getItem('pn_dark') === '1';
 let accessMode = localStorage.getItem('pn_access') === '1';
 let prenomApp = localStorage.getItem('pn_prenom') || '';
@@ -109,7 +111,9 @@ function toggleDark() {
   darkMode = !darkMode;
   localStorage.setItem('pn_dark', darkMode ? '1' : '0');
   document.body.classList.toggle('dark', darkMode);
-  document.getElementById('btn-dark').innerText = darkMode ? '☀️' : '🌙';
+  const btn = document.getElementById('btn-dark');
+  btn.innerText = darkMode ? '☀️ Clair' : '🌙 Sombre';
+  btn.classList.toggle('actif', darkMode);
   appliquerTheme(themeId);
 }
 
@@ -117,6 +121,44 @@ function toggleAccess() {
   accessMode = !accessMode;
   localStorage.setItem('pn_access', accessMode ? '1' : '0');
   document.body.classList.toggle('access', accessMode);
+  document.getElementById('btn-access').classList.toggle('actif', accessMode);
+}
+
+let enLectureVocale = false;
+function toggleLectureVocale() {
+  if (!('speechSynthesis' in window)) {
+    alert('La lecture vocale n’est pas supportée sur ce navigateur.');
+    return;
+  }
+  const btn = document.getElementById('btn-tts');
+  if (enLectureVocale) {
+    window.speechSynthesis.cancel();
+    enLectureVocale = false;
+    btn.innerText = '🔊 Lire';
+    btn.classList.remove('actif');
+    return;
+  }
+
+  const restantes = taches.filter(t => !t.faite);
+  const resume = restantes.length
+    ? `État de ${prenomApp ? 'Le Petit nid de ' + prenomApp : 'Le Petit nid'}. Il reste ${restantes.length} tâches à faire : ` +
+      restantes.slice(0, 10).map(t => {
+        const p = PIECES.find(x => x.id === t.piece);
+        return `${p ? p.nom + ' : ' : ''}${t.texte}`;
+      }).join('. ')
+    : `Félicitations ! Toutes les tâches de la maison sont terminées.`;
+
+  const u = new SpeechSynthesisUtterance(resume);
+  u.lang = 'fr-FR';
+  enLectureVocale = true;
+  btn.innerText = '⏹️ Stop';
+  btn.classList.add('actif');
+  u.onend = u.onerror = () => {
+    enLectureVocale = false;
+    btn.innerText = '🔊 Lire';
+    btn.classList.remove('actif');
+  };
+  window.speechSynthesis.speak(u);
 }
 
 function changerOnglet(tab) {
@@ -420,8 +462,8 @@ function importerJSON(e) {
 // =========================================================
 // INITIALISATION
 // =========================================================
-if (darkMode) { document.body.classList.add('dark'); document.getElementById('btn-dark').innerText = '☀️'; }
-if (accessMode) { document.body.classList.add('access'); }
+if (darkMode) { document.body.classList.add('dark'); const b = document.getElementById('btn-dark'); b.innerText = '☀️ Clair'; b.classList.add('actif'); }
+if (accessMode) { document.body.classList.add('access'); document.getElementById('btn-access').classList.add('actif'); }
 appliquerTheme(themeId);
 rafraichirTout();
 

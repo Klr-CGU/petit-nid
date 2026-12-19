@@ -14,26 +14,30 @@
 
   <!-- EN-TÊTE -->
   <header class="top-bar">
-        <h1 id="titre-app" onclick="ouvrirModalTitre()" title="Personnaliser le prénom">🏡 Le P'tit nid ✏️</h1>
-    <div class="top-actions">
-      <button type="button" class="btn-pill" id="btn-dark" onclick="toggleDark()">🌙</button>
-      <button type="button" class="btn-pill" id="btn-access" onclick="toggleAccess()" title="Lisibilité +">👁️</button>
-      <div style="position:relative;">
-        <button type="button" class="btn-pill" onclick="toggleMenuProfil()">👤 Profil</button>
-        <div class="dropdown-menu" id="menu-profil">
-          <button type="button" onclick="ouvrirModalTitre()">✏️ Personnaliser le nom</button>
-          <button type="button" onclick="exporterJSON()">⬇️ Sauvegarder (.json)</button>
-          <button type="button" onclick="document.getElementById('import-file').click()">⬆️ Restaurer (.json)</button>
-          <button type="button" onclick="reinitialiserCoches()">🔄 Tout décocher (nouveau cycle)</button>
-          <button type="button" onclick="ouvrirAPropos()">ℹ️ À propos & Confidentialité</button>
-        </div>
-        <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importerJSON(event)" />
+    <h1 id="titre-app" onclick="ouvrirModalTitre()" title="Personnaliser le prénom">🏡 Le P'tit nid ✏️</h1>
+    <div style="position:relative;">
+      <button type="button" class="btn-pill" onclick="toggleMenuProfil()">👤 Profil</button>
+      <div class="dropdown-menu" id="menu-profil">
+        <button type="button" onclick="ouvrirModalTitre()">✏️ Personnaliser le prénom</button>
+        <button type="button" onclick="exporterJSON()">⬇️ Sauvegarder (.json)</button>
+        <button type="button" onclick="document.getElementById('import-file').click()">⬆️ Restaurer (.json)</button>
+        <button type="button" onclick="reinitialiserCoches()">🔄 Tout décocher (nouveau cycle)</button>
+        <button type="button" onclick="ouvrirAPropos()">ℹ️ À propos & Confidentialité</button>
       </div>
+      <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importerJSON(event)" />
     </div>
   </header>
 
-  <!-- PALETTE 10 THÈMES PASTEL -->
+  <!-- BARRE DES 3 OUTILS SOUS LE TITRE -->
+  <div class="sub-toolbar">
+    <button type="button" class="btn-pill" id="btn-dark" onclick="toggleDark()">🌙 Sombre</button>
+    <button type="button" class="btn-pill" id="btn-access" onclick="toggleAccess()">👁️ Lisibilité +</button>
+    <button type="button" class="btn-pill" id="btn-tts" onclick="toggleLectureVocale()">🔊 Lire</button>
+  </div>
+
+  <!-- PALETTE 11 TONS PASTELS ARC-EN-CIEL -->
   <div class="palette" id="palette-themes"></div>
+
 
   <!-- NAVIGATION 4 ONGLETS -->
   <nav class="nav-tabs">
@@ -159,6 +163,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

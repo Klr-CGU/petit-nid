@@ -394,3 +394,22 @@ body.access .care-card,
 body.access .btn-pill {
   border: 2px solid #000000 !important;
 }
+
+/* Barre des 3 boutons sous le titre */
+.sub-toolbar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.sub-toolbar .btn-pill.actif {
+  background: var(--theme);
+  color: #ffffff;
+  border-color: var(--theme);
+}
+body.access .sub-toolbar .btn-pill.actif {
+  background: #000000;
+  color: #ffff00;
+}
