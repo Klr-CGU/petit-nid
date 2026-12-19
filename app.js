@@ -69,7 +69,7 @@ const PRODUITS_DEFAUT = [
 const BADGES_DEF = [
   { id: 'b_premier', icon: '🌱', nom: 'Premier pas', desc: 'Cocher sa 1ère tâche' },
   { id: 'b_10', icon: '🧹', nom: 'Oisillon motivé', desc: '10 tâches accomplies' },
-  { id: 'b_50', icon: '✨', nom: 'Fée du logis', desc: '50 tâches accomplies' },
+  { id: 'b_50', icon: '✨', nom: 'Fée / Elfe du logis', desc: '50 tâches accomplies' },
   { id: 'b_150', icon: '👑', nom: 'Reine / Roi du nid', desc: '150 tâches accomplies' },
   { id: 'b_piece', icon: '🏡', nom: 'Pièce impeccable', desc: 'Finir 100 % d’une pièce' },
   { id: 'b_maison', icon: '🌈', nom: 'Nid tout propre', desc: '100 % de la maison faite' },
